@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/bg_card"
+    android:layoutDirection="rtl"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="رقم فرنسي خاص حصري (5SIM API)"
+        android:textColor="@color/text_primary"
+        android:textSize="17sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:text="الأرقام العامة في الشاشة الرئيسية مجانية تماماً ومشتركة للجميع. إذا أردت رقماً فرنسياً خاصاً بك وحدك لتطبيقات صارمة (مثل WhatsApp أو Telegram)، أدخل مفتاح API من حسابك على 5sim.net:"
+        android:textColor="@color/text_secondary"
+        android:textSize="12sp" />
+
+    <EditText
+        android:id="@+id/etFiveSimKey"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:hint="مفتاح 5SIM API Bearer Token"
+        android:inputType="textNoSuggestions"
+        android:textColor="@color/text_primary"
+        android:textColorHint="@color/text_muted"
+        android:textDirection="ltr"
+        android:textSize="12sp" />
+
+    <EditText
+        android:id="@+id/etServiceCode"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:hint="اسم الخدمة بالإنجليزية (مثال: whatsapp أو telegram أو google أو any)"
+        android:inputType="text"
+        android:text="any"
+        android:textColor="@color/text_primary"
+        android:textColorHint="@color/text_muted"
+        android:textDirection="ltr"
+        android:textSize="13sp" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnRentPrivate"
+        style="@style/Widget.Material3.Button"
+        android:layout_width="match_parent"
+        android:layout_height="46dp"
+        android:layout_marginTop="14dp"
+        android:text="طلب رقم فرنسي خاص وفتح صندوقه"
+        android:textSize="14sp"
+        app:backgroundTint="@color/france_blue"
+        app:cornerRadius="12dp" />
+
+</LinearLayout>

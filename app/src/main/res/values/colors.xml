@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg_primary">#080D1A</color>
+    <color name="bg_card">#111A2E</color>
+    <color name="bg_card_elevated">#192542</color>
+    <color name="bg_new_sms">#132F2B</color>
+    <color name="stroke_subtle">#253659</color>
+
+    <color name="france_blue">#2563EB</color>
+    <color name="france_white">#F8FAFC</color>
+    <color name="france_red">#EF4135</color>
+
+    <color name="emerald_accent">#10B981</color>
+    <color name="amber_accent">#F59E0B</color>
+
+    <color name="text_primary">#F8FAFC</color>
+    <color name="text_secondary">#94A3B8</color>
+    <color name="text_muted">#64748B</color>
+</resources>
