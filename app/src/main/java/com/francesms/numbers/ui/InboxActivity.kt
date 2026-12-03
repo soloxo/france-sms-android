@@ -57,13 +57,15 @@ class InboxActivity : AppCompatActivity() {
     }
 
     private fun setupHeaderAndCopyButtons() {
-        binding.tvInboxProvider.text = number.provider
+        binding.tvInboxProvider.text = "${number.flagEmoji} ${number.provider}"
         binding.tvActivePhoneBig.text = number.formattedDisplay
+        binding.btnCopyNational.text = "بدون ${number.dialCode}"
+        binding.btnCopyIntl.text = "دولي ${number.dialCode}"
 
         binding.btnBack.setOnClickListener { finish() }
 
         binding.btnCopyNational.setOnClickListener {
-            copyText(number.nationalWithoutCode, "تم نسخ الرقم بدون +33: ${number.nationalWithoutCode}")
+            copyText(number.nationalWithoutCode, "تم نسخ الرقم بدون (${number.dialCode}): ${number.nationalWithoutCode}")
         }
 
         binding.btnCopyIntl.setOnClickListener {
@@ -71,7 +73,7 @@ class InboxActivity : AppCompatActivity() {
         }
 
         binding.btnCopyLocalZero.setOnClickListener {
-            copyText(number.frenchLocalZero, "تم نسخ الرقم المحلي الفرنسي: ${number.frenchLocalZero}")
+            copyText(number.frenchLocalZero, "تم نسخ الرقم المحلي: ${number.frenchLocalZero}")
         }
 
         binding.btnManualRefresh.setOnClickListener {

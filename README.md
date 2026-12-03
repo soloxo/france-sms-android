@@ -2,8 +2,8 @@
 
 تطبيق أندرويد خفيف وسريع للحصول على **أرقام موبايل فرنسية مجانية (`+33`)** واستقبال أكواد التفعيل (`OTP / SMS`) بشكل مباشر وتلقائي.
 
-## 📲 تحميل وتثبيت ملف الـ APK مباشرة على الموبايل
-- **[⬇️ اضغط هنا لتحميل `FranceSMS-v1.0.0.apk` برابط مباشر](https://github.com/soloxo/france-sms-android/raw/main/release/FranceSMS-v1.0.0.apk)**
+## 📲 تحميل وتثبيت ملف الـ APK المحدّث مباشرة على الموبايل (v1.1.0)
+- **[⬇️ اضغط هنا لتحميل `FranceSMS-v1.1.0.apk` برابط مباشر](https://github.com/soloxo/france-sms-android/raw/main/release/FranceSMS-v1.1.0.apk)**
 - متوافق مع جميع هواتف الأندرويد من **Android 7.0 إلى Android 16**.
 
 ## ✨ المميزات

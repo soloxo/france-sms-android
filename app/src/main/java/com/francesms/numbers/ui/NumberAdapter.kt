@@ -2,7 +2,9 @@ package com.francesms.numbers.ui
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
+import com.francesms.numbers.R
 import com.francesms.numbers.data.FrenchNumber
 import com.francesms.numbers.databinding.ItemNumberBinding
 
@@ -31,10 +33,18 @@ class NumberAdapter(
 
     inner class Holder(private val b: ItemNumberBinding) : RecyclerView.ViewHolder(b.root) {
         fun bind(item: FrenchNumber) {
+            val ctx = b.root.context
             b.tvProviderBadge.text = item.provider
-            b.tvSimType.text = if (item.isMobileRange) "🇫🇷 شريحة موبايل (+33)" else "🇫🇷 رقم فرنسي (+33)"
+            b.tvSimType.text = "${item.flagEmoji} معتمد (${item.dialCode}) ✅"
             b.tvPhoneFormatted.text = item.formattedDisplay
             b.tvNumberHint.text = item.statusHint
+            b.btnQuickCopy.text = "نسخ بدون ${item.dialCode}"
+
+            b.cardNumber.strokeColor = ContextCompat.getColor(
+                ctx,
+                if (item.isRecentlyActive) R.color.emerald_accent else R.color.stroke_subtle
+            )
+            b.cardNumber.strokeWidth = if (item.isRecentlyActive) 3 else 2
 
             b.btnOpenInbox.setOnClickListener { onOpenInbox(item) }
             b.cardNumber.setOnClickListener { onOpenInbox(item) }

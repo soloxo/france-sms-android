@@ -62,7 +62,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
-                android:text="جاري جلب الأرقام الفرنسية النشطة (+33)..."
+                android:text="جاري فحص وجلب الأرقام الفرنسية المعتمدة..."
                 android:textColor="@color/text_secondary"
                 android:textSize="12sp" />
         </LinearLayout>
@@ -79,26 +79,39 @@
             app:strokeColor="@color/france_blue" />
     </LinearLayout>
 
-    <!-- Helpful Tip Card -->
-    <com.google.android.material.card.MaterialCardView
+    <!-- Mode Filter Row -->
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:layout_marginBottom="12dp"
-        app:cardBackgroundColor="@color/bg_card"
-        app:cardCornerRadius="14dp"
-        app:cardElevation="0dp"
-        app:strokeColor="@color/stroke_subtle"
-        app:strokeWidth="1dp">
+        android:layout_marginTop="10dp"
+        android:layout_marginBottom="10dp"
+        android:orientation="horizontal">
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:padding="12dp"
-            android:text="💡 اختر أي رقم موبايل فرنسي (+33 6 أو +33 7)، انسخه وضعه في الخدمة المطلوبة، وسيتم التقاط كود التفعيل تلقائياً داخل صندوق الرسائل."
-            android:textColor="@color/text_secondary"
-            android:textSize="12sp" />
-    </com.google.android.material.card.MaterialCardView>
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnFilterFranceOnly"
+            style="@style/Widget.Material3.Button"
+            android:layout_width="0dp"
+            android:layout_height="40dp"
+            android:layout_marginEnd="6dp"
+            android:layout_weight="1"
+            android:text="🇫🇷 فرنسا فقط (+33)"
+            android:textSize="12sp"
+            app:backgroundTint="@color/france_blue"
+            app:cornerRadius="10dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnFilterIncludeEu"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="0dp"
+            android:layout_height="40dp"
+            android:layout_marginStart="6dp"
+            android:layout_weight="1"
+            android:text="🇪🇺 + دول أوروبا النشطة"
+            android:textColor="@color/text_primary"
+            android:textSize="12sp"
+            app:cornerRadius="10dp"
+            app:strokeColor="@color/stroke_subtle" />
+    </LinearLayout>
 
     <TextView
         android:id="@+id/tvErrorState"

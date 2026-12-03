@@ -6,34 +6,30 @@ data class FrenchNumber(
     val id: String,
     val provider: String,
     val e164: String,
+    val dialCode: String = "+33",
+    val nationalNumberStr: String = "",
+    val countryIso: String = "FR",
+    val flagEmoji: String = "🇫🇷",
+    val formattedDisplay: String = e164,
     val inboxUrl: String,
     val statusHint: String,
+    val ageMinutes: Int = 999999,
     val isPrivateOrder: Boolean = false
 ) : Serializable {
 
-    val digitsOnly: String
-        get() = e164.filter { it.isDigit() }
-
     val nationalWithoutCode: String
         get() {
-            val d = digitsOnly
-            return if (d.startsWith("33") && d.length > 2) d.substring(2) else d
+            if (nationalNumberStr.isNotBlank()) return nationalNumberStr
+            val digits = e164.filter { it.isDigit() }
+            val dc = dialCode.filter { it.isDigit() }
+            return if (dc.isNotEmpty() && digits.startsWith(dc)) digits.substring(dc.length) else digits
         }
 
     val frenchLocalZero: String
         get() = "0$nationalWithoutCode"
 
-    val isMobileRange: Boolean
-        get() = nationalWithoutCode.startsWith("6") || nationalWithoutCode.startsWith("7")
-
-    val formattedDisplay: String
-        get() {
-            val nat = nationalWithoutCode
-            if (nat.length == 9) {
-                return "+33 ${nat[0]} ${nat.substring(1, 3)} ${nat.substring(3, 5)} ${nat.substring(5, 7)} ${nat.substring(7, 9)}"
-            }
-            return if (e164.startsWith("+")) e164 else "+$digitsOnly"
-        }
+    val isRecentlyActive: Boolean
+        get() = isPrivateOrder || ageMinutes <= 24 * 60
 }
 
 data class SmsMessageItem(

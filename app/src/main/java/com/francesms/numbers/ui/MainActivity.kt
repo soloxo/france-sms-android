@@ -4,12 +4,15 @@ import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
+import android.content.res.ColorStateList
 import android.os.Bundle
 import android.view.View
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.francesms.numbers.R
 import com.francesms.numbers.data.FranceSmsRepository
 import com.francesms.numbers.data.FrenchNumber
 import com.francesms.numbers.databinding.ActivityMainBinding
@@ -22,6 +25,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
     private lateinit var adapter: NumberAdapter
     private val privateNumbers = mutableListOf<FrenchNumber>()
+    private var includeBonusEu = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -31,10 +35,10 @@ class MainActivity : AppCompatActivity() {
         adapter = NumberAdapter(
             onOpenInbox = { number -> openNumberInbox(number) },
             onQuickCopy = { number ->
-                copyToClipboard("French Number", number.nationalWithoutCode)
+                copyToClipboard("Phone", number.nationalWithoutCode)
                 Toast.makeText(
                     this,
-                    "تم نسخ الرقم بدون مفتاح الدولة: ${number.nationalWithoutCode}",
+                    "✅ تم نسخ الرقم المعتمد بدون (${number.dialCode}): ${number.nationalWithoutCode}",
                     Toast.LENGTH_SHORT
                 ).show()
             }
@@ -51,21 +55,48 @@ class MainActivity : AppCompatActivity() {
             showPrivateApiDialog()
         }
 
+        binding.btnFilterFranceOnly.setOnClickListener {
+            if (includeBonusEu) {
+                includeBonusEu = false
+                updateFilterButtonStyles()
+                loadNumbers()
+            }
+        }
+
+        binding.btnFilterIncludeEu.setOnClickListener {
+            if (!includeBonusEu) {
+                includeBonusEu = true
+                updateFilterButtonStyles()
+                loadNumbers()
+            }
+        }
+
+        updateFilterButtonStyles()
         loadNumbers()
+    }
+
+    private fun updateFilterButtonStyles() {
+        val blue = ContextCompat.getColor(this, R.color.france_blue)
+        val card = ContextCompat.getColor(this, R.color.bg_card)
+        binding.btnFilterFranceOnly.backgroundTintList =
+            ColorStateList.valueOf(if (!includeBonusEu) blue else card)
+        binding.btnFilterIncludeEu.backgroundTintList =
+            ColorStateList.valueOf(if (includeBonusEu) blue else card)
     }
 
     private fun loadNumbers() {
         binding.swipeNumbers.isRefreshing = true
         binding.tvErrorState.visibility = View.GONE
+        binding.tvSubtitleCount.text = "جاري فحص الأرقام المعتمدة وترتيب الشغالة الآن أولاً..."
 
         lifecycleScope.launch {
-            FranceSmsRepository.fetchAllFreeFrenchNumbers()
+            FranceSmsRepository.fetchVerifiedFrenchNumbers(includeBonusEu = includeBonusEu)
                 .onSuccess { freeList ->
                     val all = privateNumbers + freeList
                     adapter.submit(all)
-                    val mobileCount = all.count { it.isMobileRange }
+                    val hotCount = all.count { it.isRecentlyActive }
                     binding.tvSubtitleCount.text =
-                        "متاح الآن ${all.size} رقم فرنسي نشط ($mobileCount رقم موبايل +33 6/7)"
+                        "✅ تم استبعاد الأرقام غير الصالحة • متاح ${all.size} رقم معتمد ($hotCount نشط اليوم)"
                 }
                 .onFailure { err ->
                     binding.tvErrorState.visibility = View.VISIBLE
